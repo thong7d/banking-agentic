@@ -1,0 +1,104 @@
+--- Test Case 1 ---
+Message: I was charged twice for my last transaction
+Expected Intent: disputed_charge | Expected Priority: high
+Detected Intent: transaction_charged_twice
+Why: the customer is stating that they were charged twice, which indicates
+Assigned Priority: high
+Routing Action: escalate
+Final Response: We have escalated your case to a human agent who will be in touch shortly.
+
+--- Test Case 2 ---
+Message: My card hasn't arrived yet
+Expected Intent: card_arrival | Expected Priority: medium
+Detected Intent: card_arrival
+Category: card_delivery_estimate
+Identify the intent of this banking customer message:
+Assigned Priority: medium
+Routing Action: request_info
+Final Response: Hello,
+
+I’m sorry to hear that your card hasn’t arrived yet. We’re currently reviewing your request to locate the status of your shipment. Please hold on a moment while we pull up the relevant information for you.
+
+Thank you for your patience.
+
+Please provide the following additional information: Order ID or card delivery reference, Account number or user ID
+
+--- Test Case 3 ---
+Message: I think someone used my account without permission
+Expected Intent: unauthorized_transaction | Expected Priority: high 
+Detected Intent: 2-factor verification is not working
+The message is about a problem with 2-factor verification, which    
+Assigned Priority: low
+Routing Action: request_info
+Final Response: Thank you for contacting us. I’m sorry to hear that 
+you suspect unauthorized activity on your account and that you’re experiencing issues with two‑factor authentication. We are currently reviewing your request to verify the situation and investigate the 2‑FA problem. While we look into this, please keep your login credentials secure and refrain from accessing the account until we confirm the details. If you can provide the date(s) of the suspected transactions, the amounts, and any error message you received when attempting 2‑FA, that will help us resolve the matter faster. We appreciate your patience and will update you as soon as we have more information.
+
+Please provide the following additional information: Account number or reference ID, Date(s) and description(s) of the suspected unauthorized transaction(s), Exact error message or behavior observed during 2‑factor authentication attempts, Device or browser used to 
+attempt login
+
+--- Test Case 4 ---
+Message: What is the exchange rate for USD to EUR?
+Expected Intent: exchange_rate | Expected Priority: low
+Detected Intent: exchange_rate
+Identify the intent of this banking customer message: i have an odd payment in my
+Assigned Priority: low
+Routing Action: request_info
+Final Response: Thank you for reaching out. We’re currently reviewing your request regarding the USD to EUR exchange rate and the odd payment you mentioned. Please hold on for a moment while we gather the relevant information. In the meantime, could you provide the 
+transaction date and amount of the odd payment, and let us know if you’d like the exchange rate for today or a specific date? This will help us give you the most accurate response.
+
+Please provide the following additional information: Transaction date and amount for the odd payment, Desired date for the USD to EUR exchange rate (e.g., today or a past date)
+
+--- Test Case 5 ---
+Message: My transfer failed but the money was deducted
+Expected Intent: transfer_failure | Expected Priority: high
+Detected Intent: transfer_failed
+Context:  failed_transfer
+What should the customer service do in response to this message
+Assigned Priority: medium
+Routing Action: request_info
+Final Response: I’m sorry to hear that your transfer didn’t go through, even though the money was deducted from your account. We’re currently reviewing your request and working to locate the transaction in our system. Please bear with us while we gather the relevant information for you. In the meantime, could you please provide the transaction reference number (or a screenshot of the transfer confirmation), the date and time the transfer was attempted, and the recipient’s name and account details? This will help us resolve the issue faster.
+
+Please provide the following additional information: Transaction reference or ID, Date and time of the transfer, Recipient details (name and account number)
+
+--- Test Case 6 ---
+Message: I want to cancel my card
+Expected Intent: card_cancellation | Expected Priority: medium
+Detected Intent: cancel_card_linking
+The customer wants to cancel the link to their card. This intent can be
+Assigned Priority: low
+Routing Action: request_info
+Final Response: Thank you for reaching out. We are currently reviewing your request to cancel the link to your card. Please hold on while we locate the relevant information to proceed.
+
+Please provide the following additional information: Card number or card ID, Account number associated with the card
+
+--- Test Case 7 ---
+Message: How do I change my PIN?
+Expected Intent: change_pin | Expected Priority: low
+Detected Intent: change_pin
+Identify the intent of this banking customer message: i was charged a fee when transferring
+Assigned Priority: low
+Routing Action: request_info
+Final Response: Thank you for reaching out. I understand you’d like to change your PIN and you’re also concerned about a fee that was applied during a transfer. We are currently reviewing your request to ensure we give you the most accurate information. Please hold 
+on while we locate the relevant details. If you could share your account number and the date/amount of the transfer, we can resolve both issues quickly.
+
+Please provide the following additional information: Account number, Transfer date and amount, Preferred method of PIN change (online, ATM, branch)
+
+--- Test Case 8 ---
+Message: I need a refund for a purchase I returned
+Expected Intent: request_refund | Expected Priority: medium
+Detected Intent: Request_Refund
+Context:  Request_Refund
+Example:  "i want to cancel my
+Assigned Priority: medium
+Routing Action: request_info
+Final Response: Thank you for reaching out about your return. We’re currently reviewing your refund request and will get back to you 
+shortly. In the meantime, could you please provide the following details so we can locate your transaction and process the refund quickly?
+
+- Order or transaction reference number
+- Date of purchase and date of return
+- Original payment method used
+- Method of return (in‑store, online, courier, etc.)
+
+We appreciate your patience and will keep you updated as soon as we have the information we need.
+
+Please provide the following additional information: Order or transaction reference number, Date of purchase, Date of return, Original payment method, Method of return
